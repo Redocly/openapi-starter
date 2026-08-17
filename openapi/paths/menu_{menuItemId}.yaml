@@ -1,5 +1,26 @@
 parameters:
   - $ref: ../components/parameters/MenuItemId.yaml
+get:
+  tags:
+    - Products
+  summary: Get a menu item
+  description: Get a menu item by its menu item id.
+  operationId: getMenuItem
+  security: []
+  responses:
+    '200':
+      description: Successful fetched menu item.
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/MenuItem.yaml
+    '400':
+      $ref: ../components/responses/BadRequest.yaml
+    '404':
+      $ref: ../components/responses/NotFound.yaml
+    '500':
+      $ref: ../components/responses/InternalServerError.yaml
+    
 delete:
   tags:
     - Products
@@ -22,3 +43,4 @@ delete:
       $ref: ../components/responses/NotFound.yaml
     '500':
       $ref: ../components/responses/InternalServerError.yaml
+
